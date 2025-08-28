@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Notes Frontend (Next.js)
 
-## Getting Started
+A modern, responsive notes frontend with:
+- User authentication (login, signup)
+- Create, edit, delete notes
+- View notes list
+- Search and filter by category
+- Responsive layout with sidebar and main editor area
+- Light theme using the provided color palette (primary: #3b82f6, secondary: #64748b, accent: #f59e42)
 
-First, run the development server:
+## Environment
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Copy `.env.example` to `.env` and set the backend URL:
+
+```
+cp .env.example .env
+# then edit .env as needed
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```
+NEXT_PUBLIC_NOTES_API_URL=http://localhost:4000
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+This should point to the notes_database backend REST endpoint.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Development
 
-## Learn More
+Install dependencies and run dev server:
 
-To learn more about Next.js, take a look at the following resources:
+```
+npm install
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open http://localhost:3000
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Structure
 
-## Deploy on Vercel
+- src/lib/api.ts - REST API client (PUBLIC_INTERFACE functions)
+- src/lib/auth.ts - Local token store
+- src/components/layout - Topbar and Sidebar
+- src/components/notes - NoteListItem and NoteEditor
+- src/app
+  - / (landing)
+  - /login, /signup
+  - /notes (list/search)
+  - /notes/new (create)
+  - /notes/[id] (view/edit)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Authentication uses a bearer token stored in localStorage. The backend must provide `/auth/login`, `/auth/signup`, and `/auth/me`.
+- Notes endpoints expected:
+  - GET /notes?q=&category=
+  - GET /notes/:id
+  - POST /notes
+  - PUT /notes/:id
+  - DELETE /notes/:id
+- Adjust `src/lib/api.ts` if your backend routes differ.
+
